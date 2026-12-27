@@ -19,8 +19,8 @@ interface AttendanceTableProps {
     teacher_id: string
     attendance_date: string
     status: AttendanceStatus
-    scan_method: 'MANUAL'
-  }[]) => Promise<void>
+    scan_method: 'QR_SCAN' | 'MANUAL'
+  }[]) => Promise<void | { data: unknown; error: unknown }>
 }
 
 const statusOptions: AttendanceStatus[] = ['Hadir', 'Izin', 'Sakit', 'Alpa']
