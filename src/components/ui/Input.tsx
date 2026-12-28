@@ -16,7 +16,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="flex flex-col gap-1.5">
         {label && (
-          <label htmlFor={inputId} className="text-sm font-semibold text-slate-700">
+          <label htmlFor={inputId} className="text-xs font-semibold text-slate-600 uppercase tracking-wide">
             {label}
           </label>
         )}
@@ -30,13 +30,13 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             id={inputId}
             className={cn(
-              'w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#1E293B]',
+              'w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#0F172A]',
               'placeholder:text-slate-400 transition-all duration-150',
-              'focus:outline-none focus:ring-2 focus:ring-[#059669]/30 focus:border-[#059669]',
+              'focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30 focus:border-[#2563EB]',
               'hover:border-slate-300',
               error
-                ? 'border-red-400 focus:ring-red-300 focus:border-red-400'
-                : 'border-[#E2E8F0]',
+                ? 'border-[#EF4444]/50 focus:ring-[#EF4444]/30 focus:border-[#EF4444]'
+                : 'border-slate-200',
               leftIcon  && 'pl-10',
               rightIcon && 'pr-10',
               className
@@ -49,7 +49,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             </div>
           )}
         </div>
-        {error      && <p className="text-xs text-red-500 flex items-center gap-1">⚠ {error}</p>}
+        {error      && <p className="text-xs text-[#EF4444] flex items-center gap-1">⚠ {error}</p>}
         {helperText && !error && <p className="text-xs text-slate-400">{helperText}</p>}
       </div>
     )
